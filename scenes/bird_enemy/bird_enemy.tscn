@@ -1,0 +1,68 @@
+[gd_scene load_steps=9 format=3 uid="uid://c8itlihoi7ncc"]
+
+[ext_resource type="Texture2D" uid="uid://df0tm02pr068t" path="res://assets/bird_enemy/dive.png" id="1_oqa2t"]
+[ext_resource type="Script" uid="uid://bgso66o4ugyix" path="res://scenes/bird_enemy/bird_enemy.gd" id="1_vk8gd"]
+[ext_resource type="Texture2D" uid="uid://dyllb0dc1o71" path="res://assets/bird_enemy/patrol.png" id="2_vk8gd"]
+[ext_resource type="Texture2D" uid="uid://cce81s0w633w4" path="res://assets/bird_enemy/pause.png" id="4_fk7l6"]
+[ext_resource type="Texture2D" uid="uid://bl67tuyt15tj3" path="res://assets/bird_enemy/return.png" id="4_k1mea"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_k1mea"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_oqa2t")
+}],
+"loop": true,
+"name": &"dive",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_vk8gd")
+}],
+"loop": true,
+"name": &"patrol",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_fk7l6")
+}],
+"loop": true,
+"name": &"pause",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_k1mea")
+}],
+"loop": true,
+"name": &"return",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_oqa2t"]
+radius = 11.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vk8gd"]
+radius = 166.003
+
+[node name="BirdEnemy" type="CharacterBody2D" groups=["Enemy"]]
+script = ExtResource("1_vk8gd")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(-1, 1.9999995)
+scale = Vector2(1.0625, 1.0625)
+sprite_frames = SubResource("SpriteFrames_k1mea")
+animation = &"pause"
+
+[node name="BodyCollision" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_oqa2t")
+
+[node name="AttackRadius" type="Area2D" parent="."]
+
+[node name="AttackRadiusCollision" type="CollisionShape2D" parent="AttackRadius" groups=["Enemy"]]
+shape = SubResource("CircleShape2D_vk8gd")
+
+[connection signal="body_entered" from="AttackRadius" to="." method="_on_attack_radius_body_entered"]
+[connection signal="body_exited" from="AttackRadius" to="." method="_on_attack_radius_body_exited"]

@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3 uid="uid://i6wj3y4hbxr4"]
+
+[ext_resource type="Texture2D" uid="uid://bc7bs0i6murgs" path="res://assets/disc/disc2.png" id="1_dvbhi"]
+[ext_resource type="Script" uid="uid://rk1dopy2d5h5" path="res://scenes/disc/disc.gd" id="1_v6taf"]
+[ext_resource type="Texture2D" uid="uid://c3tsqo7dak2ad" path="res://assets/disc/disc.png" id="2_v6taf"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_aocft"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_dvbhi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_v6taf")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_b1guh"]
+radius = 9.0
+
+[node name="Disc" type="Area2D"]
+script = ExtResource("1_v6taf")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_aocft")
+autoplay = "default"
+frame = 1
+frame_progress = 0.3214086
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_b1guh")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

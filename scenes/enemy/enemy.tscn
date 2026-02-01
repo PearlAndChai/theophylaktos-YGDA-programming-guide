@@ -1,0 +1,33 @@
+[gd_scene load_steps=6 format=3 uid="uid://drhkcd78218ty"]
+
+[ext_resource type="Script" uid="uid://kixbm1ob1e7s" path="res://scenes/enemy/enemy.gd" id="1_40wdo"]
+[ext_resource type="Texture2D" uid="uid://bdwihw4u1jet7" path="res://assets/enemy/enemy1.png" id="1_a3pup"]
+[ext_resource type="Texture2D" uid="uid://byu0uwo7ug8v7" path="res://assets/enemy/enemy2.png" id="2_40wdo"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tjssy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_a3pup")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_40wdo")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gl05p"]
+size = Vector2(26, 30)
+
+[node name="Enemy" type="CharacterBody2D" groups=["Enemy"]]
+script = ExtResource("1_40wdo")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_tjssy")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, -1)
+shape = SubResource("RectangleShape2D_gl05p")

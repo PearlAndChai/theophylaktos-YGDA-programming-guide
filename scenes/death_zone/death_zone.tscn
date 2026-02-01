@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://dxqjuoaybe1o6"]
+
+[ext_resource type="Script" uid="uid://6b42pae7rfyn" path="res://scenes/death_zone/death_zone.gd" id="1_rsjs6"]
+
+[node name="DeathZone" type="Area2D"]
+script = ExtResource("1_rsjs6")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
