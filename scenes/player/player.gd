@@ -3,7 +3,7 @@ extends CharacterBody2D
 const DISC = preload("res://scenes/disc/disc.tscn")
 
 const SPEED: int = 200
-const JUMP_POWER: int = -200
+const JUMP_POWER: int = -300
 var x_direction: int = 0
 
 var dead = false

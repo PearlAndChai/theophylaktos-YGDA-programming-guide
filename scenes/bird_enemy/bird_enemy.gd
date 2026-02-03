@@ -7,7 +7,7 @@ var player: CharacterBody2D
 const SPEED: int = 50
 var x_direction = 1
 
-const patrol_height = -115
+var patrol_height
 const patrol_radius = 35
 var patrol_center 
 
@@ -27,6 +27,7 @@ var collider = null
 var player_in_radius = false
 
 func _ready():
+	patrol_height = position.y
 	patrol_center = position.x
 	sprite.play("patrol")
 	player = get_tree().get_first_node_in_group("Player")
@@ -45,7 +46,6 @@ func _physics_process(_delta: float) -> void:
 	
 	if state == "patrol":
 		
-		print("patrolling")
 		current_player_x_position = player.position.x
 		current_player_y_position = player.position.y
 		
@@ -53,10 +53,10 @@ func _physics_process(_delta: float) -> void:
 		
 		if position.x < patrol_center - patrol_radius or position.x > patrol_center + patrol_radius:
 			x_direction *= -1
-			if x_direction == 1:
-				sprite.flip_h = false
-			else:
-				sprite.flip_h = true
+		if x_direction == 1:
+			sprite.flip_h = false
+		else:
+			sprite.flip_h = true
 				
 		velocity.x = SPEED * x_direction
 		
@@ -64,7 +64,7 @@ func _physics_process(_delta: float) -> void:
 		
 		velocity.x = x_position_difference
 		velocity.y = y_position_difference
-		if position.y >= current_player_y_position or is_on_floor():
+		if position.y >= current_player_y_position:
 			state = "pause"
 		
 	elif state == "pause":
@@ -108,7 +108,7 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 
 
-func _on_attack_radius_body_entered(body: CharacterBody2D) -> void:
+func _on_attack_radius_body_entered(body):
 	if body.is_in_group("Player"):
 		player_in_radius = true
 			
@@ -117,7 +117,6 @@ func _on_attack_radius_body_exited(body):
 		player_in_radius = false
 		
 func dive():
-	print("dive ran")
 	state = "dive"
 	
 	x_position_difference = player.position.x - position.x 
